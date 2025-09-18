@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --body-color: #e4e9f7;
+    --sidebar-color: #fff;
+    --primary-color: #B22222;
+    --primary-color-light: #f6f5ff;
+    --toggle-color: #ddd;
+    --text-color: #000;
+
+    --trans-02: all 0.2s ease;
+    --trans-03: all 0.3s ease;
+    --trans-04: all 0.4s ease;
+    --trans-05: all 0.5s ease;
+}
+
+.main {
+  position: relative;
+  top: -10px;
+  left: 250px;
+  width: calc(100% - 250px);
+  background: var(--body-color);
+  transition: var(--trans-05);
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column; /* ✅ stack content + footer */
+}
+
+h2 {
+    margin: -18px 0 5px 5px;
+    font-size: 25px;
+    font-weight: 600;
+    color: #000;
+    padding: 20px;
+}
+
+/* === FILTER BOX === */
+.filter-container {
+    position: absolute;
+    top: 5px;    
+    right: 20px;   
+    background: var(--sidebar-color);
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+}
+
+/* === CARDS (Responsive Grid) === */
+.cards {
+    margin-top: -30px;
+    width: 100%;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.cards .card {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--sidebar-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.number {
+    font-size: 27px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.card-name {
+    color: #000;
+    font-weight: 550;
+    font-size: 15px;
+}
+
+.icon-box {
+    font-size: 35px;
+    color: var(--primary-color);
+}
+
+/* === RECORDS TABLE CONTAINER === */
+.records-table {
+    margin: -20px 0 -20px 0;
+    padding: 20px;
+    border-radius: 10px;
+    background: transparent;
+}
+
+/* === TABLE === */
+#records-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--sidebar-color);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+#records-table th,
+#records-table td {
+    padding: 14px 25px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+#records-table th {
+    background-color: var(--primary-color);
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#records-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#records-table tr:hover {
+    background-color: rgba(178, 34, 34, 0.1);
+    transition: background 0.2s ease;
+}
+
+/* === EMPTY STATE FIX (7 row size) === */
+#records-table tbody {
+  display: block;
+  min-height: calc(7 * 50px); /* reserve space for 7 rows */
+}
+
+#records-table thead,
+#records-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+#records-table .no-data td {
+  padding: 0;
+  height: 100%;
+}
+
+#records-table .no-data td {
+  text-align: center;     
+  vertical-align: top;    
+  padding: 12px;          /* ✅ use uniform padding instead of 400px */
+  font-size: 15px;
+  color: #000;
+}
+
+#records-table .no-data td div {
+  display: flex;
+  justify-content: center;   /* center horizontally */
+  align-items: flex-start;   /* push toward top */
+  height: 100%;
+  width: 100%;
+  padding-top: 10px;         
+  text-align: center;
+  font-size: inherit;        /* ✅ inherit from td */
+  line-height: 1.4;
+
+  white-space: normal;       /* allow wrapping at spaces */
+  word-break: keep-all;      /* keep words intact */
+  overflow-wrap: anywhere;   /* only break super long words */
+}
+
+/* 📱 Responsive tweaks */
+@media (max-width: 768px) {
+  #records-table .no-data td {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  #records-table .no-data td {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+
+
+
+
+
+/* === DELETE WEEKLY === */
+.delete-weekly {
+    margin: 20px;
+    padding: 20px 25px;
+    background: var(--sidebar-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Shared button style */
+.delete-weekly button {
+    border: none;
+    padding: .35rem .8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: .8rem;
+    font-weight: 500;
+    transition: var(--transition, all 0.2s ease);
+    white-space: nowrap;
+}
+
+/* Download (same as approve-btn) */
+#downloadBtn {
+    background: var(--primary-color);
+    color: #fff;
+}
+#downloadBtn:hover {
+    background: #B22222; /* darker firebrick */
+    transform: translateY(-2px);
+}
+
+/* Delete (same as decline-btn) */
+#deleteBtn {
+    background: #ddd;
+    color: #000 !important;
+}
+#deleteBtn:hover {
+    background: #ccc;
+    color: #000 !important;
+    transform: translateY(-2px);
+}
+
+/* ===== Popup ===== */
+.popup-container {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+}
+.popup-container.active {
+  display: flex;
+}
+.popup-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 300px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.popup-content p {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #000;
+}
+.popup-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.popup-actions .btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.popup-actions .yes-btn {
+  background: var(--primary-color);
+  color: #fff;
+}
+.popup-actions .yes-btn:hover {
+  background: #B22222;
+  transform: translateY(-2px);
+}
+.popup-actions .cancel-btn {
+  background: #ccc;
+  color: #000;
+}
+.popup-actions .cancel-btn:hover {
+  background: #bbb;
+  transform: translateY(-2px);
+}
+
+footer {
+  flex-shrink: 0; /* ✅ ensures footer doesn’t shrink */
+  margin-top: auto; /* ✅ pushes footer to bottom */
+}
+
+@media (max-width: 992px) {
+  .main {
+    left: 0;
+    width: 100%;
+  }
+
+  .filter-container {
+    position: relative;
+    margin: -30px 0 50px 40px;
+    display: inline-flex;     
+    align-items: center;      
+    gap: 8px;                 
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    max-width: 230px;  /* ✅ keeps it half-width on mobile */
+  }
+
+  .filter-container label {
+    white-space: nowrap;      
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .filter-container select,
+  .filter-container input {
+    width: 120px;   /* ✅ fixed size, no stretch */
+    flex: 0 0 auto; /* ✅ disable flex-grow */
+  }
+}
+
+@media (max-width: 768px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .cards .card {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .number {
+        font-size: 24px;
+    }
+    .icon-box {
+        font-size: 30px;
+    }
+    .delete-weekly{
+        margin: 15px 20px 30px 20px;
+    }
+    .records-table {
+        margin: -20 0 -20px 0;
+    }
+    #records-table th,
+    #records-table td {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 576px) {
+    h2 {
+        font-size: 20px;
+    }
+}

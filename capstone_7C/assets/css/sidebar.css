@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --body-color: #e4e9f7;
+  --sideabar-color: #fff;
+  --primary-color: #B22222;
+  --primary-color-light: #f6f5ff;
+  --text-color: #707070;
+  --text-color-hover: #F5F5F5;
+
+  --trans-02: all 0.2s ease;
+  --trans-03: all 0.3s ease;
+  --trans-04: all 0.4s ease;
+  --trans-05: all 0.5s ease;
+}
+
+body {
+  height: 100vh;
+  background: var(--body-color);
+  transition: var(--trans-05);
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 250px;
+  padding: 10px 14px;
+  background: var(--sideabar-color);
+  transition: var(--trans-05);
+  z-index: 100;
+}
+
+.sidebar .text {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-color);
+  transition: var(--trans-03);
+  white-space: nowrap;
+}
+
+.sidebar .image {
+  max-width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar li {
+  height: 50px;
+  margin-top: 10px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar li .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  font-size: 20px;
+}
+
+.sidebar li .icon,
+.sidebar li .text {
+  color: var(--text-color);
+  transition: var(--trans-02);
+}
+
+.sidebar header {
+  position: relative;
+}
+
+.sidebar .image-text img {
+  width: 40px;
+  border-radius: 6px;
+}
+
+.sidebar header .image-text {
+  display: flex;
+  align-items: center;
+}
+
+.header .image-text .header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-text .name {
+  font-weight: 600;
+}
+
+.header-text .profession {
+  margin-top: -2px;
+}
+
+.sidebar li a {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: var(--trans-04);
+}
+
+/* ✅ Hover styles */
+.sidebar li a:hover {
+  background: var(--primary-color);
+}
+
+.sidebar li a:hover .icon,
+.sidebar li a:hover .text {
+  color: var(--text-color-hover) !important;
+}
+
+.sidebar .menu-bar {
+  height: calc(100% - 50px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main {
+  position: relative;
+  height: 100vh;
+  left: 250px;
+  width: calc(100% - 250px);
+  background: var(--body-color);
+  transition: var(--trans-05);
+}
+
+.sidebar li a.active {
+  background: var(--primary-color);
+}
+
+.sidebar li a.active .icon,
+.sidebar li a.active .text {
+  color: var(--text-color-hover) !important;
+}
+
+.header-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: #B22222;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    color: #fff;
+    z-index: 100;
+}
+
+/* make sure main content doesn’t overlap */
+.main {
+    margin-top: 40px; /* equal to header height */
+}
+
+/* Mobile responsiveness */
+@media (max-width: 800px) {
+  .menu-toggle {
+    cursor: pointer;
+    font-size: 28px;
+    z-index: 1500;
+  }
+
+  .menu-toggle.menu-closed {
+    position: fixed;
+    color: #Fff;
+    top: 2px;
+    left: 5px;
+    display: block;
+  }
+
+  .sidebar .menu-toggle.menu-open {
+    position: absolute;
+    top: 0px;
+    right: 5px;
+    display: none;
+  }
+
+  .sidebar.active .menu-toggle.menu-open {
+    display: block;
+  }
+
+  body.sidebar-active .menu-toggle.menu-closed {
+    display: none;
+  }
+
+  .sidebar {
+    left: -100%;
+    width: 100%;
+    transition: left 0.3s ease-in-out;
+    z-index: 999;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .main {
+    left: 0;
+    width: 100%;
+  }
+}
+
+@media (min-width: 800px) {
+  .menu-toggle.menu-open,
+  .menu-toggle.menu-closed {
+    display: none !important;
+  }
+}

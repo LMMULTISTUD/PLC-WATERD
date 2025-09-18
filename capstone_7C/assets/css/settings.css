@@ -1,0 +1,659 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === ROOT VARIABLES === */
+:root {
+  --body-color: #e4e9f7;
+  --sidebar-color: #fff;
+  --primary-color: #B22222;
+  --primary-color-light: #f6f5ff;
+  --toggle-color: #ddd;
+  --text-color: #707070;
+  --box-bg: #fff;
+  --table-header: #f0f0f0;
+  --btn-update: #007bff;
+  --btn-delete: #dc3545;
+
+  --text-color-dark: #333;
+
+  --trans-02: all 0.2s ease;
+  --trans-03: all 0.3s ease;
+  --trans-04: all 0.4s ease;
+  --trans-05: all 0.5s ease;
+}
+
+.main {
+  position: relative;
+  top: 0;
+  left: 250px;
+  width: calc(100% - 250px);
+  background: var(--body-color);
+  transition: var(--trans-05);
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column; /* ✅ stack content + footer */
+}
+
+h2 {
+    margin: -10px 0 -10px 5px; 
+    font-size: 25px;
+    font-weight: 600;
+    color: #18191a;
+    padding: 20px;
+}
+/* === BOX SECTIONS (Profile & Admin List) === */
+.profile-display,
+.admin-list {
+  background: var(--box-bg);
+  padding: 20px;
+  margin-bottom: 30px;
+  margin-left: 20px;
+  margin-right: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: var(--trans-03);
+}
+
+.profile-display h2{
+  margin-top: -20px;
+  margin-bottom: 10px;
+  margin-left: 10px;
+  color: var(--text-color-dark);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.admin-list h2 {
+  margin-top: -20px;
+  margin-bottom: -50px;
+  margin-left: 10px;
+  color: var(--text-color-dark);
+  font-size: 23px;
+  font-weight: 600;
+}
+/* === PROFILE ROW STYLE (Label: Value) === */
+.profile-row {
+  display: flex;
+  align-items: center;
+  margin-left: 50px;
+  margin-bottom: 15px;
+}
+
+.profile-row label {
+  justify-content: flex-end;
+  font-weight: 600;
+  color: var(--text-color-dark);
+  margin-right: -20px;
+  min-width: 100px; /* aligns labels neatly */
+}
+
+.profile-row span {
+  color: var(--text-color-dark);
+  font-weight: 400;
+}
+
+.profile-actions{
+  margin-left: 130px;
+}
+
+/* === UNIVERSAL BUTTON STYLES === */
+button,
+.btn,
+.update-btn,
+.delete-btn,
+.create-btn,
+.cancel-btn,
+.admin-actions button {
+  display: inline-block;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--trans-03, all 0.2s ease);
+  border: none;
+  white-space: nowrap;
+}
+
+/* Primary buttons (Update, Create, General actions) */
+.btn,
+.update-btn,
+.create-btn,
+.admin-actions button {
+  background: var(--primary-color);
+  color: #fff;
+}
+.update-btn:hover,
+.create-btn:hover,
+.admin-actions button:hover {
+  background: #B22222; /* darker firebrick */
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* Delete button (neutral style, like decline-btn) */
+.delete-btn {
+  background: #ddd;
+  color: #000 !important;
+}
+.delete-btn:hover {
+  background: #ccc;
+  color: #000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* Outlined secondary (Cancel/Neutral) */
+.cancel-btn {
+  background: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+.cancel-btn:hover {
+  background: var(--primary-color);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+
+
+/* === ADMIN ACTIONS === */
+.admin-actions {
+  margin-right: 10px;
+  justify-content: flex-end; 
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #c3e6cb;
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.admin-actions input[type="text"] {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  flex: 1;
+  min-width: 200px;
+}
+
+.admin-actions button[type="submit"] {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--trans-03);
+}
+
+/* === SCROLLABLE TABLE BODY (Limit to 7 rows) === */
+.table-container {
+  width: 100%;
+  overflow-x: auto; /* horizontal scroll for small screens */
+}
+
+#adminTable {
+  width: 100%;
+  border-radius: 6px; /* use px, not % for consistent look */
+  border-collapse: separate;
+  border-spacing: 0; /* keep cells tight */
+  overflow: hidden;  /* clip child cells to the rounded border */
+  margin-top: 10px;
+  min-width: 600px;
+}
+
+
+/* Wrap tbody for scroll control */
+.table-scroll {
+  display: block;
+  max-height: calc(7 * 48px); /* ~48px per row × 7 rows */
+  overflow-y: auto;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--primary-color) #f1f1f1;
+}
+
+/* Chrome, Edge, Safari */
+.table-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--primary-color);
+  border-radius: 6px;
+  border: 2px solid #f1f1f1; /* creates a gap effect */
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #B22222; /* darker red on hover */
+}
+
+#adminTable thead, 
+#adminTable tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+#adminTable thead {
+  width: calc(100% - 0.6em); /* prevents scrollbar shifting header */
+}
+
+#adminTable th,
+#adminTable td {
+  padding: 12px 80px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  color: var(--text-color-dark);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+#adminTable th {
+  background-color: var(--table-header);
+  font-weight: 600;
+}
+
+/* === CONSISTENT TABLE HEIGHT + NO DATA ROW === */
+#adminTable tbody {
+  display: block;
+  min-height: calc(7 * 48px); /* reserve space for 7 rows */
+}
+
+#adminTable .no-data {
+  text-align: center;
+  color: var(--text-color-dark);
+  font-weight: 500;
+  background: #fff;
+  display: table-row;
+}
+
+#adminTable .no-data td {
+  padding: 12px 80px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  font-style: italic;
+  color: #888;
+}
+
+/* === POPUP STYLES === */
+.popup-container {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+}
+
+.popup-container.active {
+  display: flex;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 300px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.popup-content p {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #000;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.popup-actions .btn {
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--trans-03);
+}
+
+.popup-actions .yes-btn {
+  background: #B22222;
+  color: #fff;
+}
+
+.popup-actions .cancel-btn {
+  background: #ccc;
+  color: #18191a;
+}
+
+.popup-actions .btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* === ADMIN TABLE RESPONSIVE === */
+.table-container {
+  width: 100%;
+  overflow-x: auto; /* fallback scroll if needed */
+}
+
+#adminTable {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 10px;
+  min-width: 600px;
+}
+
+#adminTable th,
+#adminTable td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  color: var(--text-color-dark);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+#adminTable th {
+  background-color: var(--primary-color);
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+#adminTable tbody tr:hover {
+  background: rgba(178, 34, 34, 0.05);
+  transition: background 0.2s ease;
+}
+
+#adminTable tbody {
+  position: relative;
+}
+
+.table-scroll {
+  position: relative; 
+}
+
+#adminTable .no-data td {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: #18191a;
+  font-family: 'Poppins', sans-serif;
+  font-style: normal !important;
+  pointer-events: none;
+}
+
+footer {
+  flex-shrink: 0; /* ✅ ensures footer doesn’t shrink */
+  margin-top: auto; /* ✅ pushes footer to bottom */
+}
+
+@media (max-width: 576px) {
+  #adminTable,
+  #adminTable thead,
+  #adminTable tbody,
+  #adminTable th,
+  #adminTable td,
+  #adminTable tr {
+    display: block;
+    width: 100%;
+  }
+
+  #adminTable thead {
+    display: none; /* hide the table headers */
+  }
+
+  #adminTable tr {
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: var(--box-bg);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 10px;
+  }
+
+  /* Show label before the data */
+  #adminTable td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--text-color-dark);
+    display: inline-block;
+    width: 90px;       /* fixed width for labels */
+  }
+
+  /* Real data content */
+  #adminTable td {
+    border: none;
+    padding: 6px 10px;
+    text-align: left;
+    position: relative;
+    white-space: normal;
+  }
+
+  /* Actions row icons inline */
+  #adminTable td.actions {
+    display: flex;
+    gap: 10px;
+  }
+
+    #adminTable .no-data td {
+    display: block;       /* behave like other rows */
+    text-align: center;   /* center horizontally */
+    width: 100%;          /* span full container */
+  }
+
+  #adminTable .no-data td::before {
+    content: none;        /* remove the pseudo label */
+  }
+
+}
+
+/* === ENHANCED TABLE HEADER + ROW HOVER === */
+#adminTable th {
+  background: var(--primary-color);
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+#adminTable tbody tr:hover {
+  background: rgba(178, 34, 34, 0.05);
+  transition: background 0.2s ease;
+}
+
+/* === ICON ACTION BUTTONS === */
+.action-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #555;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.action-btn.edit {
+  background: #e6f0ff;
+  color: #007bff;
+}
+
+.action-btn.edit:hover {
+  background: #007bff;
+  color: #fff;
+}
+
+.action-btn.delete {
+  background: #ffe6e6;
+  color: var(--primary-color);
+}
+
+.action-btn.delete:hover {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* === RESPONSIVE LAYOUT FIXES === */
+@media (max-width: 992px) {
+  .main {
+    left: 200px;
+    width: calc(100% - 200px);
+  }
+
+  .profile-row {
+    margin-left: 20px;
+    flex-wrap: wrap;
+  }
+
+  .profile-actions {
+    margin-left: 20px;
+  }
+
+  #adminTable th,
+  #adminTable td {
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    left: 0;
+    width: 100%;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .profile-row {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 0;
+  }
+
+  .profile-row label {
+    margin-right: 0;
+    min-width: auto;
+    margin-bottom: 5px;
+  }
+
+  .profile-actions {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  .admin-actions {
+    margin-top: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .admin-actions input[type="text"] {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .admin-actions button {
+    width: 100%;
+  }
+
+  .admin-list h2{
+    margin-bottom: -20px;
+  }
+
+  #adminTable {
+    min-width: 100%; /* let table shrink to container */
+  }
+}
+
+@media (max-width: 576px) {
+  h2 {
+    font-size: 20px;
+  }
+
+  .profile-display,
+  .admin-list {
+    padding: 15px;
+  }
+
+  .profile-row {
+    margin-left: 0;
+  }
+
+  .profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .profile-actions button {
+    width: 100%;
+  }
+
+  /* Adjust stacked table look */
+  #adminTable {
+    min-width: 100%;
+  }
+
+  #adminTable td {
+    padding: 8px;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  #adminTable td::before {
+    font-size: 12px;
+  }
+}
